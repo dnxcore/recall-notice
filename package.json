@@ -1,0 +1,45 @@
+{
+  "name": "recall-notice",
+  "version": "0.1.0",
+  "private": true,
+  "description": "When a contract is found unsafe, a trusted reporter files one recall, and every app that checks the list refuses to call that code.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "vite web",
+    "build": "tsc && vite build web",
+    "contracts:build": "stellar contract build",
+    "contracts:test": "stellar contract build && cargo test --workspace",
+    "deploy": "node scripts/deploy.ts",
+    "story": "node scripts/story.ts",
+    "verify": "node scripts/verify.ts",
+    "demo:local": "node scripts/local-network.ts",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "check": "tsc && prettier --check ."
+  },
+  "dependencies": {
+    "@stellar/freighter-api": "6.0.0",
+    "@stellar/stellar-sdk": "17.4.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "prettier": "3.10.3",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "axios": "1.23.0",
+    "semver": "^7.8.6"
+  }
+}

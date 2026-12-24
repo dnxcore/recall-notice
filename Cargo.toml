@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = ["contracts/*", "crates/*"]
+# `cargo test` here skips the crate that needs the built wasm; see crates/integration.
+default-members = ["contracts/*", "crates/recall-check", "crates/vault-core"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/dnxcore/recall-notice"
+publish = false
+
+[workspace.dependencies]
+soroban-sdk = "=30.0.0"
+recall-check = { path = "crates/recall-check" }
+vault-core = { path = "crates/vault-core" }
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true

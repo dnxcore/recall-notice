@@ -1,0 +1,19 @@
+[package]
+name = "recall-check"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["rlib"]
+doctest = false
+
+[dependencies]
+# Not the workspace's exact pin: apps using this crate choose their own 30.x.
+soroban-sdk = "30.0.0"
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+

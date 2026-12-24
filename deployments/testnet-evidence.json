@@ -1,0 +1,111 @@
+{
+  "recordedAt": "2026-12-24T09:27:57.605Z",
+  "saver": "GBAZIV3LOSGKG4I7OJN6YTVNQQOVUYFBZ4CO6CNCV2GS5RSC47OCE3IH",
+  "stranger": "GAQCYCYSPHPWDDOQUFRDH3XEB42YLWK72OCBCPB25ZZ4BA4TFIJRAFTP",
+  "shortClock": {
+    "recallList": "CCC4YATVLXQTF2V6UQ3DKF6XEYCRVD5LZQAVURQR5ESJK7ZKFWEDVLRH",
+    "vaultBroken": "CDYX56DZGLTKQP2AO53C6536GB4OTT74Q4JV3EKORNCWAL7GJWRTEGBE",
+    "vaultFixed": "CCVOQPHXOGROOATH4ANEIJRGI7KQ2HWAFYQFOHOWYDZAAETNEDWQ3SJ7",
+    "savings": "CAKRTCMFUGPGMGEOEHALLP2OYMEILF3C2RT7MDBG5IGZ4CPXYH5VA32J",
+    "release": "CAQGUYB6CUELRL565YDTHJF7S5LH4RKPVU6JSE6GMRRJX6PAIB2D6IBY",
+    "vaultTagged": "CDGBOHRX67AMLEU6EE6LM7ED5CHAAXOP6ARABCY6K6ZSNLTTKAYCSL6X",
+    "window": 60,
+    "bond": "1000000000"
+  },
+  "steps": [
+    {
+      "world": "reference",
+      "what": "Deposit into vault v1 before any recall",
+      "outcome": "Deposited",
+      "tx": "6de18123158a6b893f27f8438299388684f8290238c999423d14ed9b059a516e"
+    },
+    {
+      "world": "reference",
+      "what": "The bug: a stranger withdraws the saver's deposit from v1",
+      "outcome": "Drained",
+      "tx": "501acf44c0cca1cddc3a47251e80ddd0c5489845fa70cb8070b5d312e34dd4a5"
+    },
+    {
+      "world": "reference",
+      "what": "Ana recalls v1's code, locking 100 XLM",
+      "outcome": "Filed",
+      "tx": "660b158040a29bc10d712db003c4047e7a821f11167b02acd10c441325ab2b45"
+    },
+    {
+      "world": "reference",
+      "what": "Deposit into v1 is refused",
+      "outcome": "Refused",
+      "tx": "61ee2fcae732a8b6ad992aca0794ac412555730c272e75324b6dc1bf4588a27b"
+    },
+    {
+      "world": "reference",
+      "what": "Deposit into the tagged vault is refused too: same code",
+      "outcome": "Refused",
+      "tx": "8d546fa4ab1557e9aed9a7a2ce0c16f1f4e7609ea3f3670583274f4561917ab3"
+    },
+    {
+      "world": "reference",
+      "what": "Deposit into v2, the fixed vault, goes through",
+      "outcome": "Deposited",
+      "tx": "663c773cdfadfc4dd4faace56d065c4cdbcfad72dfdb503cca811a137719d101"
+    },
+    {
+      "world": "reference",
+      "what": "Ben confirms: the recall stays and Ana gets the bond back",
+      "outcome": "Confirmed",
+      "tx": "7019b5a788c50f9604381bca5a32b6faa01c24d0e8366ce4bad9a10ce1208893"
+    },
+    {
+      "world": "reference",
+      "what": "The publisher moves the shared tag to v2",
+      "outcome": "Moved",
+      "tx": "5c488349b20b307d23d39d8497e93c69af9a35b9b140c69fdef414b2044b543b"
+    },
+    {
+      "world": "reference",
+      "what": "Same tagged address, code now v2",
+      "outcome": "Deposited",
+      "tx": "5b1a34c8ddc105ce61964667af01abaa57e8067147436b0019a573b23a099f43"
+    },
+    {
+      "world": "reference",
+      "what": "The publisher moves the shared tag to v1",
+      "outcome": "Moved",
+      "tx": "541885ecae270a65cd31f47bf9196a955bd7e3e75f4ddb49d5a2ca72ade2a2af"
+    },
+    {
+      "world": "reference",
+      "what": "Same tagged address, code now v1",
+      "outcome": "Refused",
+      "tx": "a8bdd65b03d9b7afd7825482ff69f1c188db913e9ed5a1f4f64d45d4d0d239d5"
+    },
+    {
+      "world": "shortClock",
+      "what": "Ana recalls v1 on a list with a 60-second window",
+      "outcome": "Filed",
+      "tx": "27a3733d473579d5795acd101faf60a04b121dca822455ce59581ed85e0a4810"
+    },
+    {
+      "world": "shortClock",
+      "what": "Deposit into v1 is refused",
+      "outcome": "Refused",
+      "tx": "6c86b2bf72249e73a28310a86739eb0d38ec5f3e76c547f63dc59118bbd42353"
+    },
+    {
+      "world": "shortClock",
+      "what": "Nobody confirmed: the recall lapsed and v1 is accepted again",
+      "outcome": "Deposited",
+      "tx": "798db6e36ebdc6763ebf4ca543ef9786d647097cbfff0c4f4df9f13d095ecf05"
+    },
+    {
+      "world": "shortClock",
+      "what": "Ben tries to confirm too late: The window passed. The recall has lapsed and its bond is forfeited.",
+      "outcome": "Rejected"
+    },
+    {
+      "world": "shortClock",
+      "what": "Ana's 100 XLM bond is still locked in the list",
+      "outcome": "Forfeited"
+    }
+  ]
+}
